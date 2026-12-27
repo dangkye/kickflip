@@ -1,0 +1,1 @@
+const art=(color,on)=>`<svg viewBox="0 0 150 130" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M30 100Q75 90 122 101L113 45 75 20 35 47Z"/>${on?`<path d="M42 45L75 25 105 45Z" fill="${color}" stroke="none"/>`:''}<path d="M62 98V70h26v28" stroke-dasharray="8 6"/></svg>`;

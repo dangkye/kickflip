@@ -1,0 +1,41 @@
+(()=>{const $=id=>document.getElementById(id),world=$('world'),keys={},joy={x:0,y:0};
+let W,H,spots=[],cur=null,pos,vel={x:0,y:0},last=0,flip=1,atEnd=false,mainPos;
+function build(id){cur=DATA.maps.find(m=>m.id===id)||null;
+ const items=cur?cur.memories.map(m=>({mem:m})):DATA.main.map(c=>c.map?{map:DATA.maps.find(m=>m.id===c.map)}:{mem:c.memory});
+ W=Math.max(1400,innerWidth);H=Math.max(innerHeight,500+items.length*260);
+ world.style.cssText=`width:${W}px;height:${H}px`;world.style.setProperty('--paper',cur?`color-mix(in srgb,${cur.color} 22%,${DATA.mainColor})`:DATA.mainColor);
+ const visited=Store.get('visited',[]);
+ spots=items.map((it,i)=>{const d=it.map||it.mem,x=d.x??W/2+Math.sin(i*1.9)*380,y=d.y??H-300-i*260;
+  const b=el('button',{className:'spot',ariaLabel:it.map?it.map.name:it.mem.title});b.style.left=x+'px';b.style.top=y+'px';
+  b.innerHTML=d.img?`<img src="${d.img}" alt="">`:art(d.color||cur?.color,it.map&&visited.includes(d.id));
+  b.onclick=()=>{if(it.map){Store.set('visited',[...new Set([...Store.get('visited',[]),d.id])]);mainPos={...pos};build(d.id)}else openMemory(it.mem)};
+  return{x,y,b,mem:it.mem}});
+ let path=`M${W/2} ${H-60}`;spots.forEach(s=>path+=` S${s.x+170} ${s.y+130} ${s.x} ${s.y+80}`);path+=` S${W/2} 120 ${W/2} 60`;
+ world.innerHTML=`<svg width="${W}" height="${H}"><path d="${path}" fill="none" stroke="#2229" stroke-width="5" stroke-linecap="round"/></svg>`;
+ world.append(...spots.map(s=>s.b),board);flags();
+ pos=!cur&&mainPos?{...mainPos}:{x:W/2,y:H-120};vel={x:0,y:0};$('back').hidden=!cur;
+ Music.go(cur?cur.id:'main',cur?cur.playlist:DATA.mainPlaylist)}
+function flags(){spots.forEach(s=>{if(!s.mem)return;s.b.querySelector('.flag')?.remove();const n=Store.get('c:'+s.mem.id,[]).length;
+ if(n)s.b.append(el('span',{className:'flag',textContent:n,onclick(e){e.stopPropagation();openMemory(s.mem,true)}}))})}
+Modal.onclose=()=>{flags();};
+function tick(t){const dt=Math.min((t-last)/1000,.05);last=t;
+ let x=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)||joy.x,y=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0)||joy.y;
+ if(!Modal.box.hidden)x=y=0;
+ const n=Math.hypot(x,y);if(n){vel={x:x/n*320,y:y/n*320}}else{const k=Math.exp(-6*dt);vel.x*=k;vel.y*=k}
+ pos.x=Math.max(50,Math.min(W-50,pos.x+vel.x*dt));pos.y=Math.max(60,Math.min(H-60,pos.y+vel.y*dt));
+ if(x)flip=x<0?-1:1;const bounce=Math.hypot(vel.x,vel.y)>20?Math.sin(t/70)*3:0;
+ board.style.cssText=`left:${pos.x}px;top:${pos.y+bounce}px;transform:scaleX(${flip})`;
+ const cam=(p,size,screen)=>size<screen?(screen-size)/2:-Math.max(0,Math.min(size-screen,p-screen/2));
+ world.style.transform=`translate(${cam(pos.x,W,innerWidth)}px,${cam(pos.y,H,innerHeight)}px)`;
+ spots.forEach(s=>s.b.classList.toggle('near',Math.hypot(s.x-pos.x,s.y-pos.y)<130));
+ const end=!cur&&pos.y<140;if(end&&!atEnd&&Modal.box.hidden)writeLetter();atEnd=end;
+ requestAnimationFrame(tick)}
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')&&Modal.box.hidden){keys[e.key]=1;e.preventDefault()}});
+addEventListener('keyup',e=>delete keys[e.key]);addEventListener('blur',()=>Object.keys(keys).forEach(k=>delete keys[k]));
+const st=$('stick'),knob=st.firstChild;
+const move=e=>{const r=st.getBoundingClientRect(),dx=e.clientX-r.x-60,dy=e.clientY-r.y-60,d=Math.hypot(dx,dy),a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*Math.PI/4;
+ joy.x=d>12?Math.round(Math.cos(a)):0;joy.y=d>12?Math.round(Math.sin(a)):0;knob.style.translate=`${joy.x*30}px ${joy.y*30}px`};
+st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);move(e)};st.onpointermove=e=>st.hasPointerCapture(e.pointerId)&&move(e);
+st.onpointerup=st.onpointercancel=()=>{joy.x=joy.y=0;knob.style.translate=''};
+$('back').onclick=()=>build();addEventListener('resize',()=>{const p={...pos};build(cur?.id);pos=p});
+build();requestAnimationFrame(tick)})();
