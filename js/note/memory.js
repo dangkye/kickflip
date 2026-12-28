@@ -13,4 +13,4 @@ function openMemory(mem,toComments){Music.pause();
   slider(mem.videos,v=>el('div',{},el('iframe',{src:'https://www.youtube.com/embed/'+v.yt,allow:'encrypted-media; fullscreen'}),caption(v))),
   mem.desc.length?el('p',{className:'desc',textContent:mem.desc.join('\n')}):null,
   mem.source?el('p',{},link(mem.source,'원본 페이지')):null,quotes(mem),comments);
- if(toComments){Modal.box.firstChild.click();setTimeout(()=>comments.scrollIntoView(),900)}}
+ if(toComments){Modal.box.firstChild.click();setTimeout(()=>comments.scrollIntoView(),2750)}}

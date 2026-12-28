@@ -52,6 +52,10 @@ TV|q25 40 100 75q37 52 62 50M55 40L40 15M95 40l15-25o112 65 4o112 85 4|M68 90q-2
 블루베리|o45 80 18o78 90 18o105 72 18o68 58 18M42 68l3 6 6-3M66 46l2 7 7-3M75 40q20-30 40-15-15 22-40 15|o78 90 18
 엠카|M75 12l13 28 30 3-23 21 7 30-27-16-27 16 7-30-23-21 30-3zM75 78v22q45 100 60 18|M75 12l13 28 30 3-23 21 7 30-27-16-27 16 7-30-23-21 30-3z|M COUNTDOWN`.split('\n').map(l=>{const [key,d,t,text]=l.split('|');return{key,d,t,text}});
 function doodleSvg(desc){const it=desc&&ITEMS.find(i=>desc.includes(i.key));if(!it)return null;
- const p=s=>(s||'').replace(/o(\d+) (\d+) (\d+)/g,(_,x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`).replace(/q(\d+) (\d+) (\d+) (\d+)/g,'M$1 $2h$3v$4h-$3z');
+ const p=s=>(s||'').replace(/o(\d+) (\d+) (\d+)/g,(_,x,y,r)=>{x=+x;y=+y;r=+r;const k=r*.55;return `M${x-r} ${y+1}C${x-r} ${y-k*1.2} ${x-k} ${y-r} ${x+1} ${y-r*1.05}S${x+r*1.08} ${y-k} ${x+r} ${y}S${x+k} ${y+r} ${x-1} ${y+r*.96}S${x-r*1.05} ${y+k} ${x-r*.94} ${y-r*.2}`})
+  .replace(/q(\d+) (\d+) (\d+) (\d+)/g,(_,x,y,w,h)=>{x=+x;y=+y;w=+w;h=+h;return `M${x} ${y+2}Q${x+w/2} ${y-3} ${x+w} ${y}Q${x+w+3} ${y+h/2} ${x+w-1} ${y+h}Q${x+w/2} ${y+h+3} ${x+1} ${y+h-1}Q${x-3} ${y+h/2} ${x+1} ${y-2}`});
  const lines=(it.text||'').split('/');
- return `<path class="tint" d="${p(it.t)}"/><path d="${p(it.d)}"/><g font-size="${it.text?.length>12?9:15}" stroke="none" text-anchor="middle">${lines.map((s,i)=>`<text x="75" y="${(it.key==='달력'?86:it.key==='압정'?60:66)+i*17}">${s}</text>`).join('')}</g>`}
+ return `<path class="tint" d="${p(it.t)}"/>${detail(p(it.d))}<g font-size="${it.text?.length>12?12:19}" stroke="none" text-anchor="middle">${lines.map((s,i)=>`<text x="75" y="${(it.key==='달력'?86:it.key==='압정'?60:66)+i*17}">${s}</text>`).join('')}</g>`}
+
+// 덧선, 바닥 그늘선, 반짝임
+function detail(d){return `<path d="${d}"/><path stroke-width="1.8" d="M28 123q45-6 96-1M40 128l8-5m5 5 8-5m5 5 8-5M134 20l7-8M138 30l10-3M12 100l-8 6"/>`}

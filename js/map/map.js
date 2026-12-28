@@ -2,17 +2,17 @@
 let W,H,spots=[],cur=null,pos,vel={x:0,y:0},last=0,flip=1,tilt=0,atEnd=false,mainPos;
 function build(id){cur=DATA.maps.find(m=>m.id===id)||null;
  const items=cur?(cur.memories.length?cur.memories.map(m=>({mem:m})):[{mem:{id:'concert',title:'CONCERT',date:'',videos:[],photos:[],desc:[]}}]):DATA.main.map(c=>c.map?{map:DATA.maps.find(m=>m.id===c.map)}:{mem:c.memory});
- W=Math.max(1400,innerWidth);H=Math.max(innerHeight,500+items.length*260);
+ W=Math.max(1400,innerWidth);H=Math.max(innerHeight,600+items.length*340);
  world.style.cssText=`width:${W}px;height:${H}px`;world.style.setProperty('--paper',cur?cur.paper:DATA.mainColor);world.style.color=cur?cur.ink:DATA.mainInk;Modal.box.style.setProperty('--paper',cur?cur.paper:DATA.mainColor);
  const visited=Store.get('visited',[]);
- spots=items.map((it,i)=>{const d=it.map||it.mem,k=it.map?DATA.maps.indexOf(d):cur?.id==='m7'?7:-1,x=d.x??W/2+Math.sin(i*1.9)*380,y=d.y??H-300-i*260;
+ spots=items.map((it,i)=>{const d=it.map||it.mem,k=it.map?DATA.maps.indexOf(d):cur?.id==='m7'?7:-1,x=d.x??W/2+Math.sin(i*1.9)*380,y=d.y??H-330-i*340;
   const b=el('button',{className:'spot',ariaLabel:it.map?it.map.name:it.mem.title});b.style.left=x+'px';b.style.top=y+'px';
-  b.innerHTML=d.img?`<img src="${d.img}" alt="">`:art(d.color||cur?.color,it.map&&visited.includes(d.id),k,it.mem?.doodle);
+  b.innerHTML=d.img?`<img src="${d.img}" alt="">`:art(d.color||cur?.color,false,k,cur?it.mem?.doodle:it.mem?.doodle,!cur);
   b.onclick=()=>{if(it.map){Store.set('visited',[...new Set([...Store.get('visited',[]),d.id])]);mainPos={...pos};build(d.id)}else openMemory(it.mem)};
   return{x,y,b,mem:it.mem}});
  let path=`M${W/2} ${H-60}`;spots.forEach(s=>path+=` S${s.x+170} ${s.y+130} ${s.x} ${s.y+80}`);path+=` S${W/2} 120 ${W/2} 60`;
  world.innerHTML=`<svg width="${W}" height="${H}"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" filter="url(#rough)"><path d="${path}" transform="translate(-16 0)"/><path d="${path}" transform="translate(16 6)"/>${scribbles(W,H)}</g></svg>`;
- world.append(...spots.map(s=>s.b),board);flags();
+ world.insertAdjacentHTML('beforeend',decorate(cur?cur.id:'main',spots,W,H));world.append(...spots.map(s=>s.b),board);flags();
  pos=!cur&&mainPos?{...mainPos}:{x:W/2,y:H-120};vel={x:0,y:0};$('back').hidden=!cur;
  Music.go(cur?cur.id:'main',cur?cur.playlist:DATA.mainPlaylist)}
 function scribbles(w,h){const marks=['q9-11 18 0t18 0 18 0m-44 13q9-11 18 0t18 0','q4-18 6-30m-6 30q-8-12-16-16m16 16q10-12 18-14','q30 10 52-14m0 0l-15 1m15-1l-3 15'];
@@ -30,7 +30,7 @@ function tick(t){const dt=Math.min((t-last)/1000,.05);last=t;
  board.style.cssText=`left:${pos.x}px;top:${pos.y+bounce}px;transform:rotate(${tilt}deg) scaleX(${flip})`;
  const cam=(p,size,screen)=>size<screen?(screen-size)/2:-Math.max(0,Math.min(size-screen,p-screen/2));
  world.style.transform=`translate(${cam(pos.x,W,innerWidth)}px,${cam(pos.y,H,innerHeight)}px)`;
- spots.forEach(s=>s.b.classList.toggle('near',Math.hypot(s.x-pos.x,s.y-pos.y)<130));
+ spots.forEach(s=>s.b.classList.toggle('near',Math.hypot(s.x-pos.x,s.y-pos.y)<180));
  const end=!cur&&pos.y<140;if(end&&!atEnd&&Modal.box.hidden)writeLetter();atEnd=end;
  requestAnimationFrame(tick)}
 addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')&&Modal.box.hidden){keys[e.key]=1;e.preventDefault()}});
