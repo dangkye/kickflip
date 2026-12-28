@@ -11,10 +11,12 @@ function build(id){cur=DATA.maps.find(m=>m.id===id)||null;
   b.onclick=()=>{if(it.map){Store.set('visited',[...new Set([...Store.get('visited',[]),d.id])]);mainPos={...pos};build(d.id)}else openMemory(it.mem)};
   return{x,y,b,mem:it.mem}});
  let path=`M${W/2} ${H-60}`;spots.forEach(s=>path+=` S${s.x+170} ${s.y+130} ${s.x} ${s.y+80}`);path+=` S${W/2} 120 ${W/2} 60`;
- world.innerHTML=`<svg width="${W}" height="${H}"><path d="${path}" fill="none" stroke="#2229" stroke-width="5" stroke-linecap="round"/></svg>`;
+ world.innerHTML=`<svg width="${W}" height="${H}"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" filter="url(#rough)"><path d="${path}" transform="translate(-16 0)"/><path d="${path}" transform="translate(16 6)"/>${scribbles(W,H)}</g></svg>`;
  world.append(...spots.map(s=>s.b),board);flags();
  pos=!cur&&mainPos?{...mainPos}:{x:W/2,y:H-120};vel={x:0,y:0};$('back').hidden=!cur;
  Music.go(cur?cur.id:'main',cur?cur.playlist:DATA.mainPlaylist)}
+function scribbles(w,h){const marks=['q9-11 18 0t18 0 18 0m-44 13q9-11 18 0t18 0','q4-18 6-30m-6 30q-8-12-16-16m16 16q10-12 18-14','q30 10 52-14m0 0l-15 1m15-1l-3 15'];
+ let out='';for(let y=180,i=0;y<h-100;y+=190,i++)out+=`<path d="M${i%2?w-260+(i*37)%90:110+(i*53)%110} ${y}${marks[i%3]}"/>`;return out}
 function flags(){spots.forEach(s=>{if(!s.mem)return;s.b.querySelector('.flag')?.remove();const n=Store.get('c:'+s.mem.id,[]).length;
  if(n)s.b.append(el('span',{className:'flag',textContent:n,onclick(e){e.stopPropagation();openMemory(s.mem,true)}}))})}
 Modal.onclose=()=>{flags();};
