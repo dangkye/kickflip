@@ -1,28 +1,30 @@
 // 클릭되지 않는 꾸밈 낙서 (viewBox 100x100). 지도별 목록은 THEMES에서 수정
 const DECOR={
-note:'M34 72c-3 10-21 11-19 1s19-12 19-1V24q22-9 48-8v46c-2 11-21 11-19 1s18-12 19-1M34 36q24-9 48-8M38 30l8 6m6-9 8 6',
-star:'M50 8q6 24 11 29 8 3 31 4-19 14-22 20 1 9 9 29-20-13-28-15-9 3-27 17 7-22 7-30-4-7-23-19 23-2 31-5 5-7 11-30M50 25l1 18M84 10l6-7M12 82l-7 7',
-plane:'M6 48Q40 32 94 12q-12 32-24 66L47 62 6 48M47 62q18-24 47-50M47 62l2 24 11-16M4 80q12-8 18 2t18 0',
-cloud:'M20 68C2 66 5 42 24 44c0-24 33-30 40-8 17-12 36 7 23 18 14 5 6 19-6 17q-32 6-61-3M30 80l-5 11m24-11-5 11m24-11-5 11',
-flower:'M50 42c-9-30 24-31 14-3 25-19 36 12 7 16 26 16 2 39-13 14-2 30-35 25-19-4-28 13-36-21-6-20-26-17-1-37 17-3M46 46q10-5 13 5t-9 8q-8-4-1-10M52 70q4 15-3 28M51 86q14-14 22-8-8 14-22 8',
-heart:'M50 86C38 70 6 54 12 30q9-23 38 3 27-28 39-4 7 24-39 57M22 32q3-9 11-9M80 70q6-9 11-2t-10 17q-13-6-11-15t10 0',
-paper:'M22 30l20-16 24 5 18 17 3 27-17 22-28 6-22-15-7-25 9-21M42 14l4 24-24-8m24 8 20-19M46 38l38-2-22 25 8 24M62 61l-30 5-12 10m12-10L13 51',
-snow:'M50 8v84M14 29l72 42M86 29 14 71M40 14l10 10 10-10M40 86l10-10 10 10M15 42l14-4-3-14M85 58l-14 4 3 14M15 58l14 4-3 14M85 42l-14-4 3-14',
-mail:'M10 28q40-6 80 0l-2 48q-38 6-76 0l-2-48M10 28l40 29 40-29M13 74l25-27m49 27L62 47M45 60q5-7 10 0l-5 7-5-7M4 90q22-7 40 0t52-2',
-plant:'M50 94Q46 60 52 20M50 72Q20 70 14 46q30 0 36 26M50 54q32-2 36-28-30 2-36 28M51 36Q34 30 34 10q18 8 17 26M22 52l26 19M78 32 52 52M28 95q22-7 46 0',
-bird:'M5 45q22-22 40 2 14-26 42-12-22-1-35 27-10-23-47-17M55 76q10-11 18 0 8-14 22-6',
-compass:'M50 10c54 1 53 79 0 80S-4 11 50 10M50 18c43 1 42 63 0 64S7 19 50 18M63 30 54 55 37 72l9-27 17-15M46 45l8 10M50 2v8M50 90v8M2 50h8M90 50h8',
-rubble:'M10 82 24 54l22 9 5 24-22 7-19-12M24 54l5 40M55 88l7-22 20-3 12 20-17 11-22-6M38 42l8-17 17 7-5 16-20-6M66 30l10-12 12 8M20 24l-9-9M50 14l1-11M82 46l13-5',
-bolt:'M58 5 22 56q14 1 22-2L32 95l46-59q-15-1-23 2L68 6H58M14 22l12 9M80 70l13 8M78 60h15',
-spot:'M36 8q18-7 28 4l-6 18q-12 6-24-2l2-20M36 28 10 90q40 14 80 0L58 30M24 70q28 9 52 0M40 42 28 78',
-tent:'M8 84 46 20q4-7 9 1l38 63q-42 6-85 0M50 22 36 84m16-48 14 48M46 18 38 6m16 12 9-11M2 92q14-6 22 0t24 0 26 0 24 0',
-fire:'M50 72C24 70 25 48 38 32q1 14 9 17C40 30 52 16 60 6q-3 20 10 34 4-3 5-12c17 24 4 45-25 44M51 68c-18-3-8-18 1-27 1 12 18 20-1 27M14 78l70 16M86 76 18 95',
-lighthouse:'M38 90l7-55h12l8 55M36 90q15-6 32 0M42 35h18M45 35V22h12v13M41 22l10-12 11 12M43 52l18 4M41 70l22 4M62 26l32-8M62 30l32 8M8 95q12-9 22 0t22 0 22 0 20 0',
-wave:'M4 40q14-20 28-4c-12-4-14 12-2 10M30 46q18-30 38-6c-13-7-18 12-4 12M64 52q16-22 30-4M6 70q11-10 22 0t22 0 22 0 22 0M14 86q11-10 22 0t22 0 22 0'};
-const THEMES={main:['lighthouse','tent','fire','wave','plant','compass','bird'],m0:['paper','cloud','note','star'],m1:['plane','star','note','paper'],m2:['plane','cloud','bolt','bird'],m3:['flower','heart','note','plant'],m4:['snow','mail','star','cloud','heart'],m5:['compass','bird','plant','cloud','plane'],m6:['rubble','bolt','plant','star'],m7:['spot','star','wave','note','bird']};
-function decorate(id,spots,W,H){const names=THEMES[id]||THEMES.main,out=[];
- const add=(x,y,i)=>{const s=120+(i*47)%90;out.push(`<svg class="decor" viewBox="0 0 100 100" style="left:${Math.max(10,Math.min(W-s-10,x))}px;top:${Math.max(70,Math.min(H-s-10,y))}px;width:${s}px;rotate:${(i*37)%31-15}deg">${sketch(DECOR[names[i%names.length]])}</svg>`)};
- let i=0;spots.forEach(p=>{const side=p.x>W/2?-1:1;add(p.x+side*330-80,p.y-90,i++);add(p.x+side*560-80,p.y+80,i++)});
- while(i<names.length*2){add(i%2?120:W-320,150+(i%5)*130,i);i++}return out.join('')}
+tape:'M12 34q38-7 76-2l-5 9 6 9-5 10 4 8q-38-4-76 2l5-10-6-8 6-9-5-9M24 46h48M26 56h30',
+polaroid:'M20 12l62 8-9 70-62-9 9-69M27 22l46 6-4 40-46-6 4-40M30 56l12-15 9 9 7-7 9 17M58 34q8-1 6 6t-7 1 1-7M30 72q14 6 28 4',
+lens:'M42 12c40-1 40 59 1 60S3 13 42 12M26 32q4-10 16-10M62 64l25 27q9 3 7-7L70 57',
+steps:'M22 88q-10-4-4-18t14-6-1 26-9-2M18 60l1-3m6 2 1-4m6 5 3-3M62 52q-9-6-1-19t15-3-4 24-10-2M60 24l1-4m7 3 2-4m6 6 4-2',
+pin:'M50 62C28 42 30 14 50 14s23 28 0 48M50 24c14 0 13 19 0 19s-13-19 0-19M10 90q12-18 26-10m8 3 8 1m8-2q14-6 8-14',
+pencil:'M14 78l54-56 13 13-55 55-18 5 6-17M62 29l13 13M20 72l13 13M8 95q18-12 30-3t28-5',
+clock:'M50 14c50 0 50 76 0 76S0 14 50 14M50 28v24l18 10M28 14 16 6M72 14l12-8M34 88l-6 9M66 88l6 9',
+shoe:'M10 68l4-30q14 8 24 2l18 18q30 4 34 18l-3 8-76-1-1-15M10 74h80M38 46l9-6m-1 14 9-6M28 56l10 6',
+balloon:'M40 8c32 2 27 52-2 54C8 60 6 8 40 8M38 62l-5 8h11l-6-8M39 70q-14 12 0 18t-4 12M68 30c28 0 24 40 0 42q-9-1-14-9M68 72q10 12-2 24',
+ribbon:'M50 46C20 14 6 34 16 50s26 4 34-4c30-32 44-12 34 4s-26 4-34-4M44 50 28 90l12-6 6 12 8-44M58 50l16 38-13-4-5 12',
+mug:'M22 36q28-7 52 0l-5 50q-21 9-42 0l-5-50M73 46q22-2 17 16t-22 13M36 26q-9-9 0-18M52 26q-9-9 0-18M36 58q4-9 12 0 8-9 12 0-3 10-12 16-9-6-12-16',
+ticket:'M8 32q42-7 84 0v12q-12 6 0 14v12q-42 7-84 0V58q12-8 0-14V32M68 32v40M18 46h38M20 58h24',
+snowman:'M50 40c23 0 30 50 0 52S27 40 50 40M50 12c20 0 20 30 0 30s-20-30 0-30M44 24h1M56 24h1M50 30l14 4-13 2M30 60 12 48m58 12 18-14M34 41q16 9 32 0M50 56h1m-1 12h1',
+kite:'M58 6 86 32 52 66 30 30 58 6M58 6l-6 60M30 30l56 2M52 66q-22 10-8 18T26 97M40 76l10-2-3 8M28 88l10 2-6 6',
+bag:'M22 42q6-22 28-22t28 22l4 46q-32 9-64 0l4-46M38 21q2-16 24 0M30 60q20-6 40 0v20H30V60M42 62v8M12 50l10-4m66 4-10-4',
+megaphone:'M14 44l18-4 44-24q10 26 6 58L34 62l-18-2-2-16M36 63l8 27 13-4-8-21M88 30l9-7M90 46h9M87 60l10 7',
+ladder:'M26 96 40 6M62 96 68 6M29 80h36M31 64h35M34 48h32M36 32h31M39 17h27M12 96q38-7 76 0',
+amp:'M16 24q34-6 68 0l2 64q-36 6-72 0l2-64M24 40q26-4 52 0M50 46c24 0 24 36 0 36s-24-36 0-36M28 31h2m8 0h2m8 0h2',
+confetti:'M14 20l10 8M70 10q14 6 4 14t2 14M40 16l-3 14M84 56l-14 6M20 56q-14 8-2 14t0 16M46 46l8-8 7 9-8 7-7-8M50 76q10-10 18 0t18 2M36 90l8-9'};
+const THEMES={main:['pin','polaroid','steps','tape','lens','pencil'],m0:['clock','pencil','shoe','tape','note','steps','star'],m1:['shoe','plane','confetti','polaroid','star','balloon'],m2:['pencil','plane','clock','bolt','cloud','megaphone'],m3:['balloon','ribbon','flower','heart','note','polaroid'],m4:['snowman','mug','ticket','snow','mail','star'],m5:['kite','bag','pin','plant','cloud','bird'],m6:['megaphone','ladder','rubble','bolt','plant','confetti'],m7:['amp','ticket','spot','confetti','balloon','note']};
+function decorate(id,spots,W,H){const names=THEMES[id]||THEMES.main,out=[];let n=0,i=0;
+ for(let y=110;y<H-160;y+=230)for(let c=0;c<5;c++,i++){
+  const s=105+(i*47)%70,x=40+c*(W-80)/5+(i*83)%90,yy=y+(i*61)%80;
+  if(spots.some(p=>Math.abs(p.x-x-s/2)<125+s/2&&Math.abs(p.y-yy-s/2)<110+s/2))continue;
+  out.push(`<svg class="decor" viewBox="0 0 100 100" style="left:${x}px;top:${yy}px;width:${s}px;rotate:${(i*37)%29-14}deg">${sketch(DECOR[names[n++%names.length]])}</svg>`)}
+ return out.join('')}
 // 진한 선 위에 살짝 어긋난 가는 선을 덧그려 손맛을 냄
 function sketch(d){return `<path d="${d}"/>`}
