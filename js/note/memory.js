@@ -8,9 +8,9 @@ function openMemory(mem,toComments){Music.pause();
   return el('div',{},el('small',{textContent:new Date(c.at).toLocaleString('ko')}),t,edit,el('button',{textContent:'삭제',onclick:()=>{if(confirm('삭제할까요?'))save(a.filter((_,j)=>j!==i))}}))}));
  const comments=el('section',{},el('h3',{textContent:'코멘트'}),input,el('button',{textContent:'남기기',onclick(){const v=input.value.trim();if(v){save([{text:v,at:Date.now()},...Store.get(key,[])]);input.value=''}}}),list);
  draw();
- paper(el('h2',{textContent:mem.title}),el('p',{textContent:mem.date}),
-  slider(mem.videos,v=>el('div',{},el('iframe',{src:'https://www.youtube.com/embed/'+v.yt,allow:'encrypted-media; fullscreen; picture-in-picture',referrerPolicy:'strict-origin-when-cross-origin'}),caption(v))),
-  slider(mem.photos.length?mem.photos:[{}],p=>el('div',{},el('div',{className:'photo'},p.src?el('img',{src:p.src,alt:p.desc||mem.title}):'사진 자리'),p.src?caption(p):null)),
+ paper(slider(mem.photos,p=>el('div',{className:'photo'},el('img',{src:p.src,alt:mem.title}),p.source?caption(p):null)),
+  el('h2',{textContent:mem.title}),el('p',{textContent:mem.date}),
+  slider(mem.videos,v=>el('div',{},el('iframe',{src:'https://www.youtube.com/embed/'+v.yt,allow:'encrypted-media; fullscreen'}),caption(v))),
   mem.desc.length?el('p',{className:'desc',textContent:mem.desc.join('\n')}):null,
-  mem.source?el('p',{},link(mem.source,'원본 페이지')):null,comments);
- if(toComments)setTimeout(()=>comments.scrollIntoView(),800)}
+  mem.source?el('p',{},link(mem.source,'원본 페이지')):null,quotes(mem),comments);
+ if(toComments){Modal.box.firstChild.click();setTimeout(()=>comments.scrollIntoView(),900)}}

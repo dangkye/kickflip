@@ -1,13 +1,13 @@
 (()=>{const $=id=>document.getElementById(id),world=$('world'),keys={},joy={x:0,y:0};
 let W,H,spots=[],cur=null,pos,vel={x:0,y:0},last=0,flip=1,tilt=0,atEnd=false,mainPos;
 function build(id){cur=DATA.maps.find(m=>m.id===id)||null;
- const items=cur?cur.memories.map(m=>({mem:m})):DATA.main.map(c=>c.map?{map:DATA.maps.find(m=>m.id===c.map)}:{mem:c.memory});
+ const items=cur?(cur.memories.length?cur.memories.map(m=>({mem:m})):[{mem:{id:'concert',title:'CONCERT',date:'',videos:[],photos:[],desc:[]}}]):DATA.main.map(c=>c.map?{map:DATA.maps.find(m=>m.id===c.map)}:{mem:c.memory});
  W=Math.max(1400,innerWidth);H=Math.max(innerHeight,500+items.length*260);
- world.style.cssText=`width:${W}px;height:${H}px`;world.style.setProperty('--paper',cur?`color-mix(in srgb,${cur.color} 22%,${DATA.mainColor})`:DATA.mainColor);
+ world.style.cssText=`width:${W}px;height:${H}px`;world.style.setProperty('--paper',cur?cur.paper:DATA.mainColor);world.style.color=cur?cur.ink:DATA.mainInk;Modal.box.style.setProperty('--paper',cur?cur.paper:DATA.mainColor);
  const visited=Store.get('visited',[]);
- spots=items.map((it,i)=>{const d=it.map||it.mem,x=d.x??W/2+Math.sin(i*1.9)*380,y=d.y??H-300-i*260;
+ spots=items.map((it,i)=>{const d=it.map||it.mem,k=it.map?DATA.maps.indexOf(d):cur?.id==='m7'?7:-1,x=d.x??W/2+Math.sin(i*1.9)*380,y=d.y??H-300-i*260;
   const b=el('button',{className:'spot',ariaLabel:it.map?it.map.name:it.mem.title});b.style.left=x+'px';b.style.top=y+'px';
-  b.innerHTML=d.img?`<img src="${d.img}" alt="">`:art(d.color||cur?.color,it.map&&visited.includes(d.id));
+  b.innerHTML=d.img?`<img src="${d.img}" alt="">`:art(d.color||cur?.color,it.map&&visited.includes(d.id),k,it.mem?.doodle);
   b.onclick=()=>{if(it.map){Store.set('visited',[...new Set([...Store.get('visited',[]),d.id])]);mainPos={...pos};build(d.id)}else openMemory(it.mem)};
   return{x,y,b,mem:it.mem}});
  let path=`M${W/2} ${H-60}`;spots.forEach(s=>path+=` S${s.x+170} ${s.y+130} ${s.x} ${s.y+80}`);path+=` S${W/2} 120 ${W/2} 60`;
