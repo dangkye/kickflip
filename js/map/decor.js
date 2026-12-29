@@ -21,8 +21,8 @@ amp:'M16 24q34-6 68 0l2 64q-36 6-72 0l2-64M24 40q26-4 52 0M50 46c24 0 24 36 0 36
 confetti:'M14 20l10 8M70 10q14 6 4 14t2 14M40 16l-3 14M84 56l-14 6M20 56q-14 8-2 14t0 16M46 46l8-8 7 9-8 7-7-8M50 76q10-10 18 0t18 2M36 90l8-9'};
 const THEMES={main:['pin','polaroid','steps','tape','lens','pencil'],m0:['clock','pencil','shoe','tape','note','steps','star'],m1:['shoe','plane','confetti','polaroid','star','balloon'],m2:['pencil','plane','clock','bolt','cloud','megaphone'],m3:['balloon','ribbon','flower','heart','note','polaroid'],m4:['snowman','mug','ticket','snow','mail','star'],m5:['kite','bag','pin','plant','cloud','bird'],m6:['megaphone','ladder','rubble','bolt','plant','confetti'],m7:['amp','ticket','spot','confetti','balloon','note']};
 function decorate(id,spots,W,H){const names=THEMES[id]||THEMES.main,out=[];let n=0,i=0;
- for(let y=110;y<H-160;y+=230)for(let c=0;c<5;c++,i++){
-  const s=105+(i*47)%70,x=40+c*(W-80)/5+(i*83)%90,yy=y+(i*61)%80;
+ for(let y=110;y<H-160;y+=230)for(let c=0;c<(W<700?2:5);c++,i++){
+  const s=W<700?60+(i*47)%30:105+(i*47)%70,x=W<700?8+c*(W-90):40+c*(W-80)/5+(i*83)%90,yy=y+(i*61)%80;
   if(spots.some(p=>Math.abs(p.x-x-s/2)<125+s/2&&Math.abs(p.y-yy-s/2)<110+s/2))continue;
   out.push(`<svg class="decor" viewBox="0 0 100 100" style="left:${x}px;top:${yy}px;width:${s}px;rotate:${(i*37)%29-14}deg">${sketch(DECOR[names[n++%names.length]])}</svg>`)}
  return out.join('')}
